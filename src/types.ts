@@ -69,12 +69,12 @@ export interface ThemeDecorations {
   titleRule: {
     enabled: boolean;
     height: number;
-    color: keyof ThemeColors | string;
+    color: keyof ThemeColors | (string & {});
   };
   leftBar: {
     enabled: boolean;
     width: number;
-    color: keyof ThemeColors | string;
+    color: keyof ThemeColors | (string & {});
   };
   coverStyle: "left" | "center" | "split";
   showSlideNumber: boolean;
