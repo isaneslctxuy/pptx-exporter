@@ -1,0 +1,65 @@
+name: Release Obsidian Plugin
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Read plugin version from manifest.json
+        id: meta
+        run: |
+          VERSION=$(node -p "require('./manifest.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Check if release already exists
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${{ steps.meta.outputs.version }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js
+        if: steps.check.outputs.exists == 'false'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies and build
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          npm ci
+          npm run build
+          test -s main.js
+          test -s manifest.json
+          test -s styles.css
+
+      - name: Create GitHub Release with Obsidian plugin assets
+        if: steps.check.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ steps.meta.outputs.version }}" \
+            main.js manifest.json styles.css \
+            --target "${{ github.sha }}" \
+            --title "${{ steps.meta.outputs.version }}" \
+            --notes "Initial release of PPTX Exporter (${{ steps.meta.outputs.version }}) for Obsidian.
+
+          - Export Markdown notes to native, editable PowerPoint (.pptx) presentations without Pandoc, Marp, or other external tools.
+          - Includes 2 built-in free themes (Clean Light and Ink Dark) and a local ZIP theme pack importer.
+          - 100% offline, zero telemetry, works on desktop and mobile."

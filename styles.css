@@ -1,0 +1,48 @@
+/* PPTX Exporter plugin styles */
+.pptx-exporter-modal .pptx-exporter-summary {
+  margin: 0 0 1rem 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
+  background-color: var(--background-secondary);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.pptx-exporter-modal .pptx-exporter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.pptx-exporter-settings-note {
+  margin-top: 0.25rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.pptx-exporter-theme-list {
+  margin: 0.5rem 0 1rem 0;
+  padding-left: 1.25rem;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.pptx-exporter-pro-box {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background-color: var(--background-secondary);
+}
+
+.pptx-exporter-pro-box p {
+  margin: 0.35rem 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.pptx-exporter-hidden-input {
+  display: none;
+}
