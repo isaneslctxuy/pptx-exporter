@@ -1,0 +1,30 @@
+{
+  "name": "obsidian-pptx-exporter",
+  "version": "1.0.0",
+  "description": "Export Markdown notes to editable PowerPoint PPTX presentations without Pandoc, Marp, or other external tools.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "test": "node tests/run-tests.mjs"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "markdown",
+    "pptx",
+    "powerpoint"
+  ],
+  "author": "isaneslctxuy",
+  "license": "MIT",
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "pptxgenjs": "4.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.24.2",
+    "obsidian": "latest",
+    "typescript": "^5.7.2"
+  }
+}

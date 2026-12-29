@@ -1,0 +1,10 @@
+{
+  "id": "pptx-exporter",
+  "name": "PPTX Exporter",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Export Markdown notes to editable PowerPoint PPTX presentations without Pandoc, Marp, or other external tools. Optional theme packs available.",
+  "author": "isaneslctxuy",
+  "authorUrl": "https://github.com/isaneslctxuy",
+  "isDesktopOnly": false
+}
