@@ -32,8 +32,6 @@ export class PptxExporterSettingTab extends PluginSettingTab {
       this.plugin.settings.themesFolder
     );
 
-    new Setting(containerEl).setName("PPTX Exporter settings").setHeading();
-
     new Setting(containerEl)
       .setName("Default theme")
       .setDesc("Theme used when exporting a note directly without the picker modal.")
