@@ -6,7 +6,6 @@ import type {
   InlineRun,
   SlideBlock,
   SlideIR,
-  ThemeColors,
   ThemeV1,
 } from "./types";
 

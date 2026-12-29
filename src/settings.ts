@@ -32,7 +32,7 @@ export class PptxExporterSettingTab extends PluginSettingTab {
       this.plugin.settings.themesFolder
     );
 
-    containerEl.createEl("h2", { text: "PPTX Exporter settings" });
+    new Setting(containerEl).setName("PPTX Exporter settings").setHeading();
 
     new Setting(containerEl)
       .setName("Default theme")
@@ -115,7 +115,7 @@ export class PptxExporterSettingTab extends PluginSettingTab {
           });
       });
 
-    containerEl.createEl("h3", { text: "Themes" });
+    new Setting(containerEl).setName("Themes").setHeading();
 
     new Setting(containerEl)
       .setName("Themes folder")
@@ -142,34 +142,36 @@ export class PptxExporterSettingTab extends PluginSettingTab {
       const file = fileInput.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = async () => {
-        try {
-          const buffer = reader.result as ArrayBuffer;
-          const bytes = new Uint8Array(buffer);
-          const res = await importThemePackZip(
-            bytes,
-            this.app.vault.adapter,
-            this.plugin.settings.themesFolder
-          );
-          if (res.imported.length > 0) {
-            new Notice(
-              `Imported ${res.imported.length} theme(s): ${res.imported.join(", ")}`
+      reader.onload = () => {
+        void (async () => {
+          try {
+            const buffer = reader.result as ArrayBuffer;
+            const bytes = new Uint8Array(buffer);
+            const res = await importThemePackZip(
+              bytes,
+              this.app.vault.adapter,
+              this.plugin.settings.themesFolder
             );
-          } else {
-            new Notice("No valid theme.json folders were found in the ZIP archive.");
+            if (res.imported.length > 0) {
+              new Notice(
+                `Imported ${res.imported.length} theme(s): ${res.imported.join(", ")}`
+              );
+            } else {
+              new Notice("No valid theme.json folders were found in the ZIP archive.");
+            }
+            if (res.rejected.length > 0) {
+              new Notice(
+                `Skipped ${res.rejected.length} disallowed or invalid entry(s) in the ZIP.`
+              );
+            }
+            await this.renderAsync();
+          } catch (err) {
+            const msg = err instanceof Error ? err.message : String(err);
+            new Notice(`Failed to import theme pack: ${msg}`);
+          } finally {
+            fileInput.value = "";
           }
-          if (res.rejected.length > 0) {
-            new Notice(
-              `Skipped ${res.rejected.length} disallowed or invalid entry(s) in the ZIP.`
-            );
-          }
-          await this.renderAsync();
-        } catch (err) {
-          const msg = err instanceof Error ? err.message : String(err);
-          new Notice(`Failed to import theme pack: ${msg}`);
-        } finally {
-          fileInput.value = "";
-        }
+        })();
       };
       reader.readAsArrayBuffer(file);
     });

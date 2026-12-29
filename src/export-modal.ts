@@ -108,20 +108,22 @@ export class ExportPptxModal extends Modal {
       text: "Export PPTX",
       cls: "mod-cta",
     });
-    exportBtn.addEventListener("click", async () => {
-      exportBtn.disabled = true;
-      exportBtn.setText("Exporting...");
-      try {
-        await this.onSubmit({
-          themeId: this.selectedThemeId,
-          splitMode: this.selectedSplitMode,
-          outputPath: this.outputPath,
-        });
-        this.close();
-      } catch {
-        exportBtn.disabled = false;
-        exportBtn.setText("Export PPTX");
-      }
+    exportBtn.addEventListener("click", () => {
+      void (async () => {
+        exportBtn.disabled = true;
+        exportBtn.setText("Exporting...");
+        try {
+          await this.onSubmit({
+            themeId: this.selectedThemeId,
+            splitMode: this.selectedSplitMode,
+            outputPath: this.outputPath,
+          });
+          this.close();
+        } catch {
+          exportBtn.disabled = false;
+          exportBtn.setText("Export PPTX");
+        }
+      })();
     });
   }
 
