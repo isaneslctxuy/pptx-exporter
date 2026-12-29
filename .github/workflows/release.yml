@@ -8,6 +8,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   release:
@@ -49,6 +51,15 @@ jobs:
           test -s manifest.json
           test -s styles.css
 
+      - name: Attest release assets
+        if: steps.check.outputs.exists == 'false'
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
+
       - name: Create GitHub Release with Obsidian plugin assets
         if: steps.check.outputs.exists == 'false'
         env:
@@ -58,8 +69,10 @@ jobs:
             main.js manifest.json styles.css \
             --target "${{ github.sha }}" \
             --title "${{ steps.meta.outputs.version }}" \
-            --notes "Initial release of PPTX Exporter (${{ steps.meta.outputs.version }}) for Obsidian.
+            --notes "PPTX Exporter ${{ steps.meta.outputs.version }} for Obsidian.
 
+          - Removes legacy IE polyfill patterns flagged by the Community Directory review.
+          - Adds GitHub artifact attestations for main.js, manifest.json, and styles.css.
           - Export Markdown notes to native, editable PowerPoint (.pptx) presentations without Pandoc, Marp, or other external tools.
           - Includes 2 built-in free themes (Clean Light and Ink Dark) and a local ZIP theme pack importer.
           - 100% offline, zero telemetry, works on desktop and mobile."

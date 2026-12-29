@@ -5,6 +5,7 @@ import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 import esbuild from "esbuild";
 import JSZip from "jszip";
+import { stripLegacyPolyfillsPlugin } from "../esbuild.config.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const pluginRoot = path.resolve(__dirname, "..");
@@ -33,6 +34,7 @@ async function loadCoreModules() {
     format: "esm",
     target: "es2020",
     write: false,
+    plugins: [stripLegacyPolyfillsPlugin],
   });
   const jsText = res.outputFiles[0].text;
   const dataUrl =
