@@ -149,3 +149,7 @@ For Pro theme pack orders, downloads, or refund questions, contact support@crism
 The plugin is released under the [MIT License](https://github.com/isaneslctxuy/pptx-exporter/blob/main/LICENSE). The optional Pro theme pack is distributed under the separate license included with the pack.
 
 This community plugin is not affiliated with or endorsed by Obsidian.
+
+## More from our studio
+
+- [Moonlit Ink Atlas](https://community.obsidian.md/plugins/moonlit-ink-atlas), an Obsidian plugin that shows your vault as an offline 3D knowledge graph in Oriental ink-wash and moonlit styles.
