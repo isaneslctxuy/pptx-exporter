@@ -153,3 +153,6 @@ This community plugin is not affiliated with or endorsed by Obsidian.
 ## More from our studio
 
 - [Moonlit Ink Atlas](https://community.obsidian.md/plugins/moonlit-ink-atlas), an Obsidian plugin that shows your vault as an offline 3D knowledge graph in Oriental ink-wash and moonlit styles.
+- [InkHue](https://isaneslctxuy.github.io/inkhue/), a free daily puzzle about traditional Chinese colors.
+- [SelfHost Automation Atlas](https://isaneslctxuy.github.io/selfhost-atlas/), a free index of self-hosted automation projects and n8n workflow scenarios.
+- [Ink & Wash NPR](https://github.com/isaneslctxuy/ink-and-wash-npr), a free, open-source (GPL-3.0) Blender add-on for procedural Eastern ink-wash shaders.
